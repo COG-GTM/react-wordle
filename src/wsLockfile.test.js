@@ -15,9 +15,21 @@ test('package-lock.json has no ws version vulnerable to CVE-2026-140009', () => 
   const lock = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'package-lock.json'), 'utf8')
   );
-  const wsVersions = Object.entries(lock.packages)
-    .filter(([key]) => key.endsWith('node_modules/ws'))
-    .map(([key, pkg]) => `${key}@${pkg.version}`);
+  const wsVersions = [];
+  const collectV1 = (deps = {}, prefix = '') =>
+    Object.entries(deps).forEach(([name, pkg]) => {
+      const key = `${prefix}node_modules/${name}`;
+      if (name === 'ws') wsVersions.push(`${key}@${pkg.version}`);
+      collectV1(pkg.dependencies, `${key}/`);
+    });
+
+  if (lock.packages) {
+    Object.entries(lock.packages)
+      .filter(([key]) => key.endsWith('node_modules/ws'))
+      .forEach(([key, pkg]) => wsVersions.push(`${key}@${pkg.version}`));
+  } else {
+    collectV1(lock.dependencies);
+  }
 
   expect(wsVersions.length).toBeGreaterThan(0);
   expect(wsVersions.filter(entry => !isFixed(entry.split('@').pop()))).toEqual(
