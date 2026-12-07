@@ -50,5 +50,13 @@
   },
   "lint-staged": {
     "src/*.{js,jsx,ts,tsx,json,css,scss,md}": "prettier --write --ignore-unknown"
+  },
+  "overrides": {
+    "jsdom": {
+      "ws": "^7.5.14"
+    },
+    "webpack-dev-server": {
+      "ws": "^8.23.0"
+    }
   }
 }
