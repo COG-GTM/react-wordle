@@ -1,12 +1,20 @@
 header {
+  --color-header-accent: #1d4ed8;
   display: flex;
   justify-content: space-between;
+}
+
+[data-theme='dark'] header {
+  --color-header-accent: #93c5fd;
 }
 
 h1 {
   font-size: 2.3rem;
   margin-left: 2.5rem;
-  color: var(--color-text-primary);
+}
+
+header h1 {
+  color: var(--color-header-accent);
 }
 
 button {
