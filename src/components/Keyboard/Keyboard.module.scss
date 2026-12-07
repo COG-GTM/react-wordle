@@ -34,12 +34,15 @@
 
 .present {
   background-color: var(--color-present);
-  color: #fff;
 }
 
 .correct {
   background-color: var(--color-correct);
-  color: #fff;
+}
+
+.present,
+.correct {
+  color: #171717;
 }
 
 .action {
