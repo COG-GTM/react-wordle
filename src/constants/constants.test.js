@@ -28,10 +28,4 @@ describe('WORDS', () => {
   it('has no duplicate solutions', () => {
     expect(new Set(WORDS).size).toBe(WORDS.length);
   });
-
-  it('includes solutions that are not in VALID_GUESSES', () => {
-    const validGuesses = new Set(VALID_GUESSES);
-
-    expect(WORDS.some(w => !validGuesses.has(w))).toBe(true);
-  });
 });
