@@ -12,7 +12,7 @@
     "react-dom": "^18.3.1",
     "react-icons": "^4.3.1",
     "react-scripts": "5.0.0",
-    "react-transition-group": "^4.4.2",
+    "react-transition-group": "^4.4.5",
     "sass": "^1.49.9",
     "web-vitals": "^6.2.3"
   },
