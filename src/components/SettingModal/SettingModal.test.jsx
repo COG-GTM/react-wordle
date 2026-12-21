@@ -80,6 +80,16 @@ describe('SettingModal', () => {
     expect(props.setBackgroundColor).toHaveBeenCalledWith('#3366ff');
   });
 
+  it('clears the override when the theme default color is picked', () => {
+    const { props } = setup({ backgroundColor: '#3366ff' });
+
+    fireEvent.change(screen.getByLabelText('Background color'), {
+      target: { value: '#191919' },
+    });
+
+    expect(props.setBackgroundColor).toHaveBeenCalledWith('');
+  });
+
   it('resets a custom background color', () => {
     const { props } = setup({ backgroundColor: '#3366ff' });
 

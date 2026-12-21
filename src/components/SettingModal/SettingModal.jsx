@@ -49,7 +49,11 @@ const SettingModal = ({
           aria-label="Background color"
           className={styles.colorPicker}
           value={backgroundColor || defaultBackground}
-          onChange={e => setBackgroundColor(e.target.value)}
+          onChange={e =>
+            setBackgroundColor(
+              e.target.value === defaultBackground ? '' : e.target.value
+            )
+          }
         />
       </Row>
     </Modal>
