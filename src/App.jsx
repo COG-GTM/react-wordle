@@ -107,7 +107,7 @@ function App() {
   useEffect(() => {
     if (backgroundColor)
       document.body.style.setProperty('--color-background', backgroundColor);
-    else document.body.style.removeProperty('--color-background');
+    return () => document.body.style.removeProperty('--color-background');
   }, [backgroundColor]);
 
   const handleDarkMode = () => {

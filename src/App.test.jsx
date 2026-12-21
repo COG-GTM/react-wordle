@@ -15,7 +15,7 @@ test('renders wordle header', () => {
 test('applies the stored custom background color to the page', () => {
   window.localStorage.setItem('background-color', JSON.stringify('#3366ff'));
 
-  render(
+  const { unmount } = render(
     <AlertProvider>
       <App />
     </AlertProvider>
@@ -24,5 +24,8 @@ test('applies the stored custom background color to the page', () => {
   expect(document.body.style.getPropertyValue('--color-background')).toBe(
     '#3366ff'
   );
+
+  unmount();
+  expect(document.body.style.getPropertyValue('--color-background')).toBe('');
   window.localStorage.clear();
 });
