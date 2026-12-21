@@ -12,6 +12,8 @@ describe('SettingModal', () => {
       setIsHardMode: jest.fn(),
       setIsDarkMode: jest.fn(),
       setIsHighContrastMode: jest.fn(),
+      backgroundColor: '',
+      setBackgroundColor: jest.fn(),
       ...overrides,
     };
     const { container } = render(<SettingModal {...props} />);
@@ -59,6 +61,42 @@ describe('SettingModal', () => {
     fireEvent.click(container.querySelectorAll('label')[2]);
 
     expect(props.setIsHighContrastMode).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the theme default background color when none is set', () => {
+    setup();
+
+    expect(screen.getByLabelText('Background color')).toHaveValue('#191919');
+    expect(screen.queryByText('Reset')).not.toBeInTheDocument();
+  });
+
+  it('sets a custom background color from the color picker', () => {
+    const { props } = setup();
+
+    fireEvent.change(screen.getByLabelText('Background color'), {
+      target: { value: '#3366ff' },
+    });
+
+    expect(props.setBackgroundColor).toHaveBeenCalledWith('#3366ff');
+  });
+
+  it('clears the override when the theme default color is picked', () => {
+    const { props } = setup({ backgroundColor: '#3366ff' });
+
+    fireEvent.change(screen.getByLabelText('Background color'), {
+      target: { value: '#191919' },
+    });
+
+    expect(props.setBackgroundColor).toHaveBeenCalledWith('');
+  });
+
+  it('resets a custom background color', () => {
+    const { props } = setup({ backgroundColor: '#3366ff' });
+
+    expect(screen.getByLabelText('Background color')).toHaveValue('#3366ff');
+    fireEvent.click(screen.getByText('Reset'));
+
+    expect(props.setBackgroundColor).toHaveBeenCalledWith('');
   });
 
   it('renders nothing when closed', () => {

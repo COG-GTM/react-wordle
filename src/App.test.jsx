@@ -11,3 +11,21 @@ test('renders wordle header', () => {
   const heading = screen.getByText(/wordle/i);
   expect(heading).toBeInTheDocument();
 });
+
+test('applies the stored custom background color to the page', () => {
+  window.localStorage.setItem('background-color', JSON.stringify('#3366ff'));
+
+  const { unmount } = render(
+    <AlertProvider>
+      <App />
+    </AlertProvider>
+  );
+
+  expect(document.body.style.getPropertyValue('--color-background')).toBe(
+    '#3366ff'
+  );
+
+  unmount();
+  expect(document.body.style.getPropertyValue('--color-background')).toBe('');
+  window.localStorage.clear();
+});

@@ -34,6 +34,10 @@ function App() {
     false
   );
   const [hardMode, setHardMode] = useLocalStorage('hard-mode', false);
+  const [backgroundColor, setBackgroundColor] = useLocalStorage(
+    'background-color',
+    ''
+  );
   const [stats, setStats] = useLocalStorage('gameStats', {
     winDistribution: Array.from(new Array(MAX_CHALLENGES), () => 0),
     gamesFailed: 0,
@@ -99,6 +103,12 @@ function App() {
       document.body.setAttribute('data-mode', 'high-contrast');
     else document.body.removeAttribute('data-mode');
   }, [isDarkMode, isHighContrastMode]);
+
+  useEffect(() => {
+    if (backgroundColor)
+      document.body.style.setProperty('--color-background', backgroundColor);
+    return () => document.body.style.removeProperty('--color-background');
+  }, [backgroundColor]);
 
   const handleDarkMode = () => {
     setIsDarkMode(!isDarkMode);
@@ -187,6 +197,8 @@ function App() {
         setIsHardMode={handleHardMode}
         setIsDarkMode={handleDarkMode}
         setIsHighContrastMode={handleHighContrastMode}
+        backgroundColor={backgroundColor}
+        setBackgroundColor={setBackgroundColor}
       />
       <StatsModal
         isOpen={isStatsModalOpen}
